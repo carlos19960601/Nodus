@@ -10,7 +10,9 @@
 		Redo,
 		GitCommit,
 		History,
-		GitBranch
+		GitBranch,
+		GitPullRequest,
+		FilePlus
 	} from '@lucide/svelte';
 	import FileMenu from './file-menu.svelte';
 	import SearchBar from './search-bar.svelte';
@@ -24,7 +26,9 @@
 		canRedo,
 		handleOpenCommitDialog,
 		handleOpenHistory,
-		handleOpenBranches
+		handleOpenBranches,
+		handleOpenPrList,
+		handleOpenCreatePr
 	}: {
 		handleAddNode: () => void;
 		handleDelete: () => void;
@@ -35,6 +39,8 @@
 		handleOpenCommitDialog?: () => void;
 		handleOpenHistory?: () => void;
 		handleOpenBranches?: () => void;
+		handleOpenPrList?: () => void;
+		handleOpenCreatePr?: () => void;
 	} = $props();
 </script>
 
@@ -89,6 +95,16 @@
 		{#if handleOpenBranches}
 			<Button variant="ghost" size="icon" onclick={handleOpenBranches} title="分支管理">
 				<GitBranch />
+			</Button>
+		{/if}
+		{#if handleOpenPrList}
+			<Button variant="ghost" size="icon" onclick={handleOpenPrList} title="Pull Requests">
+				<GitPullRequest />
+			</Button>
+		{/if}
+		{#if handleOpenCreatePr}
+			<Button variant="ghost" size="icon" onclick={handleOpenCreatePr} title="创建 Pull Request">
+				<FilePlus />
 			</Button>
 		{/if}
 	</div>

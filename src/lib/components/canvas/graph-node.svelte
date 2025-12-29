@@ -80,32 +80,45 @@
 
 <style>
 	.graph-node {
-		padding: 12px 16px;
-		border-radius: 8px;
-		background: oklch(var(--color-card));
-		border: 2px solid oklch(var(--color-border));
+		padding: 12px 20px;
+		border-radius: 12px;
+		background: #ffffff;
+		border: 2px solid #e2e8f0;
 		min-width: 120px;
 		max-width: 300px;
 		transition: all 150ms ease;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		font-size: 14px;
+		font-weight: 500;
+		color: #1e293b;
 	}
 
 	.graph-node:hover {
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-		border-color: oklch(var(--color-primary) / 0.5);
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+		border-color: #3b82f6;
+		transform: translateY(-1px);
 	}
 
 	.graph-node.selected {
-		border-color: oklch(var(--color-primary));
-		box-shadow: 0 0 0 3px oklch(var(--color-ring) / 0.3);
+		border-color: #3b82f6;
+		box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+		background: #eff6ff;
 	}
 
 	/* 根节点特殊样式 */
 	.graph-node[data-node-type='root'] {
-		background: oklch(var(--color-primary));
-		color: oklch(var(--color-primary-foreground));
-		border-color: oklch(var(--color-primary));
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		color: #ffffff;
+		border-color: #667eea;
 		font-weight: 600;
+		font-size: 16px;
+		padding: 16px 24px;
+		box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+	}
+
+	.graph-node[data-node-type='root']:hover {
+		box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+		transform: translateY(-2px);
 	}
 
 	/* 自定义颜色节点 */
@@ -125,27 +138,42 @@
 		font-size: 14px;
 		line-height: 1.4;
 		word-wrap: break-word;
+		pointer-events: none;
 	}
 
 	.node-input {
 		width: 100%;
-		padding: 4px;
+		padding: 6px 8px;
 		font-size: 14px;
-		border: none;
-		background: oklch(var(--color-background));
-		border-radius: 4px;
+		border: 2px solid #3b82f6;
+		background: #ffffff;
+		border-radius: 6px;
 		outline: none;
 		text-align: center;
+		font-weight: 500;
 	}
 
 	.node-input:focus {
-		box-shadow: 0 0 0 2px oklch(var(--color-ring));
+		box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 	}
 
+	/* 连接点样式 */
 	:global(.svelte-flow__handle) {
-		width: 8px;
-		height: 8px;
-		background: oklch(var(--color-muted-foreground));
-		border: 2px solid oklch(var(--color-card));
+		width: 12px;
+		height: 12px;
+		background: #94a3b8;
+		border: 2px solid #ffffff;
+		transition: all 150ms ease;
+	}
+
+	:global(.svelte-flow__handle:hover) {
+		width: 16px;
+		height: 16px;
+		background: #3b82f6;
+		transform: scale(1.1);
+	}
+
+	:global(.svelte-flow__handle.connecting) {
+		background: #3b82f6;
 	}
 </style>

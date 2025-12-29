@@ -17,7 +17,7 @@
 			return;
 		}
 
-		const results = nodes.filter((node) =>
+		const results = $nodes.filter((node) =>
 			node.data.label.toLowerCase().includes(query.toLowerCase())
 		);
 

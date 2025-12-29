@@ -25,7 +25,7 @@
 
 	const filteredPRs = $derived(() => {
 		if (filterStatus === 'all') return pullRequests;
-		return pullRequests.filter((pr) => pr.status === filterStatus);
+		return pullRequests.filter((pr: PullRequest) => pr.status === filterStatus);
 	});
 
 	function getStatusBadge(status: PullRequest['status']) {
@@ -132,7 +132,7 @@
 								</svg>
 								{pr.comments.length}
 							</span>
-							<span class="pr-time">{formatTime(pr.timestamp)}</span>
+							<span class="pr-time">{formatTime(pr.createdAt)}</span>
 						</div>
 
 						<div class="pr-author">by {pr.author}</div>

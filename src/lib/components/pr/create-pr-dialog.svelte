@@ -16,7 +16,7 @@
 
 	let title = $state('');
 	let description = $state('');
-	let sourceBranch = $state(currentBranch?.name || 'main');
+	let sourceBranch = $state($currentBranch?.name || 'main');
 	let targetBranch = $state('main');
 	let error = $state('');
 
@@ -44,8 +44,8 @@
 			return;
 		}
 
-		const source = branches.find((b) => b.name === sourceBranch);
-		const target = branches.find((b) => b.name === targetBranch);
+		const source = $branches.find((b) => b.name === sourceBranch);
+		const target = $branches.find((b) => b.name === targetBranch);
 
 		if (!source || !target) {
 			error = '无效的分支选择';

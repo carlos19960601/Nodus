@@ -6,7 +6,9 @@
       "Bash(bun add:*)",
       "Bash(bun run check:*)",
       "Bash(bun run dev)",
-      "Bash(bunx shadcn-svelte@latest add:*)"
+      "Bash(bunx shadcn-svelte@latest add:*)",
+      "Bash(bun run build)",
+      "Bash(find:*)"
     ]
   }
 }
